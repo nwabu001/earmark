@@ -1,0 +1,53 @@
+{
+  "network": "testnet",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "deployedAt": "2026-12-18T15:12:47Z",
+  "admin": "GCV24CR7Z36TXMCQHACLUHXQLJ7PDK5SJNDLBCHD7XUNF7576IEFDPKF",
+  "contracts": {
+    "vault": "CBNLHC5EWX3BRZJHUDI6X2LWXK2UJLSQ4LKSIWPRGZUPLYBEE35QSX33",
+    "registry": "CBQ5Y4TJWFGDNHVYL4CKCQSRGNSZ57KH66FTYHXJEUOK4RDLRF37X3VJ",
+    "faucet": "CDTJKABWG764WHNEKRUEMIH5LC4APWAIKXLW5SOZ43A5ZCKS5ERWLBXZ",
+    "token": "CBZTVQHARRSIF5XABN3IWJF5FRSWPYGEP4NKRXD5XCUUHOJVE2KF4VV2"
+  },
+  "token": {
+    "code": "TUSD",
+    "issuer": "GCJMCOC5PUOVZ3GFYHJZGBG2R7UQKN7MYIFHRU66TUQTHPPMIOKNNGIK"
+  },
+  "demo": {
+    "plan": "1",
+    "sponsor": "GAY73SFHKSUSLFEWSS4UKVJRV5LEF3WPFRCOYOCQJMZP5FTYB5J5YTR6",
+    "family": "GDRYZ5HDGDHEXG3CVTQJ3PWJKGDRL6BTB43N3L34G3XMFAT2ZTYUKE5A",
+    "merchants": [
+      {
+        "address": "GBSCCYVNQ5I5QQVS6IKSQJHJQZJ54KKWI77ZOF3CDIH5R5TT74G3YNLV",
+        "name": "Greenfield Academy",
+        "category": "Education"
+      },
+      {
+        "address": "GBQ7VYTNRIZ4MSASEDHD5HEVVGMGAYDDC25XXX5LPEV5BVIHN45VRD4J",
+        "name": "CarePoint Pharmacy",
+        "category": "Health"
+      },
+      {
+        "address": "GBGYDYIT2Y22TD72QYUNYYXNWKOCWBZT73DKWAMBXXPI3PPFLTHIO6MR",
+        "name": "Mama Nkechi Provisions",
+        "category": "Groceries"
+      },
+      {
+        "address": "GDA2SQDA4ZM6HSDGP4DNQZFKZ6RW2GREBNLXGRVW6DCOFYSGUKZ2FZTP",
+        "name": "BrightGrid Power",
+        "category": "Utilities"
+      },
+      {
+        "address": "GBAEBQCU47C2HQC4PUCVFVBYNSYE4OLU2BFV2KSKYRZZ37YSQLAZST2G",
+        "name": "Sunrise Lettings",
+        "category": "Housing"
+      },
+      {
+        "address": "GCUYBZM2JD67AOJC5JSO2KQOKTZWQG5N4QOU6ZDKOG6JAI2VEAX4VUNY",
+        "name": "Kijani Books & Uniforms",
+        "category": "Education"
+      }
+    ]
+  }
+}

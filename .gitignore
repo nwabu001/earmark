@@ -1,0 +1,21 @@
+# Rust / Soroban
+/target
+**/test_snapshots/
+.stellar/
+
+# Web
+node_modules/
+web/dist/
+*.local
+.env
+.env.*
+!.env.example
+
+# Deploy logs can hold noisy CLI output; contract IDs live in deployments/testnet.json
+deployments/*.log
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+deployments/*.out

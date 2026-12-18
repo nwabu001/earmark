@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --color-ink: #0b1215;
+  --color-ink-soft: #3c474b;
+  --color-muted: #6b7478;
+  --color-sand: #f7f5f0;
+  --color-paper: #ffffff;
+  --color-line: #e7e3da;
+  --color-line-strong: #d6d0c4;
+
+  --color-forest-50: #ecf7f3;
+  --color-forest-100: #d3eee4;
+  --color-forest-200: #a7dcc9;
+  --color-forest-500: #12806a;
+  --color-forest-600: #0e5e4e;
+  --color-forest-700: #0b4a3e;
+  --color-forest-900: #062a23;
+  --color-mint: #2bb38a;
+  --color-amber: #e9a23b;
+  --color-amber-50: #fdf5e7;
+  --color-amber-700: #9a6516;
+  --color-danger: #c2412d;
+  --color-danger-50: #fdecea;
+
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --shadow-card: 0 1px 2px rgb(11 18 21 / 0.04), 0 4px 16px -4px rgb(11 18 21 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(11 18 21 / 0.04), 0 18px 40px -12px rgb(11 18 21 / 0.18);
+
+  --animate-fade-up: fade-up 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-sand text-ink font-sans;
+    font-feature-settings: "cv11", "ss01";
+  }
+  ::selection {
+    background: var(--color-forest-100);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-forest-500);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-paper shadow-card;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-ink-soft;
+  }
+  .input {
+    @apply block w-full rounded-xl border border-line-strong bg-paper px-3.5 py-2.5 text-[15px] text-ink placeholder:text-muted/70 transition outline-none focus:border-forest-500 focus:ring-4 focus:ring-forest-100 disabled:bg-sand;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold tracking-[0.14em] text-forest-600 uppercase;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.grain {
+  background-image:
+    radial-gradient(1200px 500px at 85% -10%, rgb(43 179 138 / 0.18), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgb(233 162 59 / 0.14), transparent 55%);
+}
