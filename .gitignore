@@ -19,3 +19,4 @@ deployments/*.log
 .vscode/
 .idea/
 deployments/*.out
+.wrangler/

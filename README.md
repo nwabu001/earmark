@@ -155,7 +155,7 @@ Example transactions:
 * Family pays CarePoint Pharmacy $35 (Health): [`1e356e54f81d…`](https://stellar.expert/explorer/testnet/tx/1e356e54f81d0f7e60e026e21269a8728ec26cdbc4a2d69fab8dc89b842c8e76)
 * Family withdraws $20 cash allowance: [`e416613e6b7c…`](https://stellar.expert/explorer/testnet/tx/e416613e6b7ca0ce085da6a626e5c3444efd14ac2c34ca760377fa1f45b4b82c)
 
-Live app: https://earmark.pages.dev
+Live app: https://earmark-67x.pages.dev
 
 ## Honest status
 
