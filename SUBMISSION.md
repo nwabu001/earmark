@@ -9,7 +9,7 @@ Stellar Hacks: Full Orbit. Closes **Tue 29 Dec 2026, 20:00 UTC**.
 | Logo | `web/public/logo-mark.svg` (export to 512×512 PNG if a PNG is required) |
 | GitHub | https://github.com/nwabu001/earmark |
 | Live app | https://earmark-67x.pages.dev |
-| Demo video | _add your unlisted YouTube link_ |
+| Demo video | https://youtu.be/_HGQm_fpRRk |
 | Network | Stellar testnet |
 
 ## Description

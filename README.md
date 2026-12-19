@@ -157,6 +157,8 @@ Example transactions:
 
 Live app: https://earmark-67x.pages.dev
 
+Demo video (under 2 minutes): https://youtu.be/_HGQm_fpRRk
+
 **Try it in a minute, without a wallet:** press *Try the demo* on the home page. It makes two throwaway testnet wallets in your browser, Tunde (sending) and Ada (receiving), gives Tunde 500 test dollars, and lets you switch between them to see both sides. Every action is a real transaction on the contracts above.
 
 ## Honest status
