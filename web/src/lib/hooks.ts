@@ -8,9 +8,12 @@ export interface AsyncState<T> {
   reload: () => void;
 }
 
-/** Runs an async loader when its key changes; `reload` runs it again. */
+/**
+ * Runs an async loader when its key changes; `reload` runs it again. Data is kept
+ * during a reload, but never shown for a different key than it was loaded for.
+ */
 export function useAsync<T>(loader: () => Promise<T>, key: unknown[]): AsyncState<T> {
-  const [data, setData] = useState<T>();
+  const [result, setResult] = useState<{ key: string; data: T }>();
   const [error, setError] = useState<unknown>();
   const [loading, setLoading] = useState(true);
   const [tick, setTick] = useState(0);
@@ -24,7 +27,7 @@ export function useAsync<T>(loader: () => Promise<T>, key: unknown[]): AsyncStat
     setError(undefined);
     loaderRef
       .current()
-      .then((d) => live && setData(d))
+      .then((data) => live && setResult({ key: keyStr, data }))
       .catch((e) => live && setError(e))
       .finally(() => live && setLoading(false));
     return () => {
@@ -33,7 +36,8 @@ export function useAsync<T>(loader: () => Promise<T>, key: unknown[]): AsyncStat
   }, [keyStr, tick]);
 
   const reload = useCallback(() => setTick((t) => t + 1), []);
-  return { data, error, loading, reload };
+  const fresh = result?.key === keyStr;
+  return { data: fresh ? result.data : undefined, error, loading: loading || (!fresh && !error), reload };
 }
 
 /** Network account, XLM and test-dollar balance of an address. */
