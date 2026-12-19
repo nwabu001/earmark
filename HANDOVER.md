@@ -18,7 +18,7 @@ This file is written for **Claude Code** (or any developer) picking up the repo,
 * One-command testnet deploy and demo seeding script.
 * README, AGENTS.md, CI workflow, Vercel and Netlify config, logo files.
 
-**Not done, because the build machine had no access to the Stellar testnet:** the actual testnet deployment, and a click-through of the app in a real browser with a real wallet. Steps 2 and 4 cover both.
+**Done since:** the testnet deployment (18 Dec 2026), and a full click-through in a real browser with the built-in demo wallets (19 Dec 2026). **Not done:** the same click-through with a wallet extension such as Freighter; step 4 covers it.
 
 ---
 

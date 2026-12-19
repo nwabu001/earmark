@@ -16,31 +16,15 @@ Purpose-bound remittances on Stellar: school fees, medicine and rent, paid where
 
 **Who it's for.** Diaspora workers supporting family (first target corridors: UK and US to Nigeria, Ghana and Kenya), NGOs and churches running cash-aid programmes, employers paying education or health stipends, and the schools and pharmacies that want to be paid on time.
 
-**How it's built.** Three Soroban contracts in Rust: a merchant registry with categories and operator approval, a vault that enforces envelopes, rolling per-period limits, commitment locks and receipts, and a testnet faucet. 41 contract tests. A React web app with Stellar Wallets Kit, typed clients generated from the wasm, a merchant payment desk with QR codes and payment links, public receipts and an operator console. All deployed on Stellar testnet by one script; contract IDs and example transactions are in the README.
+**How it's built.** Three Soroban contracts in Rust: a merchant registry with categories and operator approval, a vault that enforces envelopes, rolling per-period limits, commitment locks and receipts, and a testnet faucet. 41 contract tests. A React web app with Stellar Wallets Kit, plus one-click demo wallets so anyone can try both sides without installing anything, typed clients generated from the wasm, a merchant payment desk with QR codes and payment links, public receipts and an operator console. All deployed on Stellar testnet by one script; contract IDs and example transactions are in the README.
 
 **Why Stellar.** Stable-value assets, settlement in seconds for a fraction of a cent, and anchors that let merchants cash out to local currency. Those three things make a $12 prescription payment practical.
 
 **Honest status.** Everything shown runs on testnet against the real contracts; the test dollar (TUSD) stands in for USDC, and the demo merchants are fictional. Merchant cash-out through anchors and NGO bulk funding are next on the roadmap.
 
-## Demo video script (about 3 minutes)
+## Demo video
 
-Record at 1440×900 or 1920×1080, browser zoom 110%, Freighter on Testnet. Prepare two Freighter accounts: **Sponsor (Tunde, in London)** and **Family (Ada, in Lagos)**, both already set up with TUSD.
-
-| Time | Screen | Say |
-| --- | --- | --- |
-| 0:00 | Landing page | "Every month, families abroad send money home for school fees, medicine and rent. Once it lands, there's no way to make sure it goes there. Earmark fixes that on Stellar." |
-| 0:15 | Scroll to "How it works" | "A sponsor sets envelopes. The family spends them only at verified merchants. Every payment leaves a public receipt." |
-| 0:25 | Connect as Tunde → New plan → School & health template | "I'm Tunde in London. I'll set up a plan for my sister Ada: 300 dollars a month for school, 100 for health, and 50 in cash for the little things." |
-| 0:50 | Pick 3-month lock, deposit $900, sign | "I'm locking it for three months, so Ada knows the support is there for the whole term. One signature, and it's on Stellar." |
-| 1:05 | Plan detail page | "Here's the plan: envelopes, balance, and the date the lock ends." |
-| 1:15 | Switch to Ada → Plans I receive → Pay Greenfield Academy $120, memo "Term 2 fees" | "Now I'm Ada. I pay the school straight from the plan. The school gets dollars in seconds." |
-| 1:35 | Open the receipt, copy link, open in a private window | "Every payment has a public receipt. Tunde can forward this to anyone. No wallet needed to view it." |
-| 1:50 | Try paying Mama Nkechi Provisions | "What if Ada tries to spend school money at a grocery shop? The app won't allow it, and neither will the contract." |
-| 2:00 | Withdraw $20 cash | "For bus fares and odds and ends, there's a small cash allowance." |
-| 2:10 | Merchant desk: QR code, request amount, live payments | "Merchants get a payment desk: a QR code at the counter, payment links for invoices, and payments appearing live." |
-| 2:25 | Operator console | "An operator approves merchants and can suspend a bad actor instantly. But no one, not even us, can move a plan's money anywhere else." |
-| 2:35 | README: contract IDs, Stellar Expert | "Three Soroban contracts, 41 tests, all open source and live on testnet." |
-| 2:45 | Landing hero | "Earmark. Money that arrives with a purpose." |
+A narrated walkthrough of the live app on testnet, recorded with the built-in demo wallets: the sender creates and locks a plan, the family member pays a school, the public receipt opens, a grocery payment is refused, and a little pocket money is withdrawn. Every step is a real testnet transaction; parts that waited on the network are sped up and say so on screen.
 
 ## Answers for judges' likely questions
 
