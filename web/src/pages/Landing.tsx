@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Footer } from "../components/AppShell";
+import { DemoButton } from "../components/DemoButton";
 import { Logo } from "../components/Logo";
 import { CategoryIcon, EnvelopeRing } from "../components/money";
 import { Button } from "../components/ui";
@@ -85,6 +86,7 @@ export function Landing() {
                   I run a business
                 </Button>
               </Link>
+              <DemoButton to="/app" />
             </div>
             <div className="mt-9 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-soft">
               <span className="inline-flex items-center gap-1.5">

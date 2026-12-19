@@ -5,6 +5,7 @@ import { useAccountState } from "../lib/account";
 import { addTrustline, fundWithFriendbot, submit, writers } from "../lib/chain";
 import { useTx } from "../lib/useTx";
 import { useWallet } from "../lib/wallet";
+import { DemoButton } from "./DemoButton";
 import { Money } from "./money";
 import { Button, Card } from "./ui";
 
@@ -22,9 +23,12 @@ export function RequireWallet({ children, title, body }: { children: ReactNode; 
       <p className="mx-auto mt-2 max-w-sm text-ink-soft">
         {body ?? "Earmark works with Freighter, xBull, Albedo, LOBSTR, Hana and other Stellar wallets. Nothing moves without your signature."}
       </p>
-      <Button className="mt-6" size="lg" onClick={connect} loading={connecting}>
-        Connect wallet
-      </Button>
+      <div className="mt-6 flex flex-wrap justify-center gap-3">
+        <Button size="lg" onClick={connect} loading={connecting}>
+          Connect wallet
+        </Button>
+        <DemoButton />
+      </div>
     </Card>
   );
 }

@@ -3,6 +3,7 @@ import { defaultModules } from "@creit.tech/stellar-wallets-kit/modules/utils";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { config } from "../config";
 import type { SignTransaction } from "./chain";
+import { clearDemo, demoSign, restoreDemo, setDemoRole, startDemo as createDemo, type DemoRole, type DemoWallets } from "./demo";
 
 const theme: SwkAppTheme = {
   background: "#ffffff",
@@ -44,12 +45,21 @@ interface WalletContextValue {
   connect: () => Promise<string | null>;
   disconnect: () => Promise<void>;
   sign: SignTransaction;
+  /** The built-in testnet demo wallets, when they are in use instead of a real wallet. */
+  demo: DemoWallets | null;
+  /** What demo setup is doing right now, or null. */
+  demoStep: string | null;
+  startDemo: () => Promise<void>;
+  switchDemo: (role: DemoRole) => void;
 }
 
 const WalletContext = createContext<WalletContextValue | null>(null);
 
 export function WalletProvider({ children }: { children: ReactNode }) {
-  const [address, setAddress] = useState<string | null>(null);
+  const [kitAddress, setAddress] = useState<string | null>(null);
+  const [demo, setDemo] = useState<DemoWallets | null>(restoreDemo);
+  const [demoStep, setDemoStep] = useState<string | null>(null);
+  const address = demo ? demo[demo.role] : kitAddress;
   const [connecting, setConnecting] = useState(false);
 
   useEffect(() => {
@@ -87,25 +97,47 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const startDemo = useCallback(async () => {
+    setDemoStep("Starting…");
+    try {
+      setDemo(await createDemo(setDemoStep));
+    } finally {
+      setDemoStep(null);
+    }
+  }, []);
+
+  const switchDemo = useCallback((role: DemoRole) => setDemo(setDemoRole(role)), []);
+
   const disconnect = useCallback(async () => {
+    if (demo) {
+      clearDemo();
+      setDemo(null);
+      return;
+    }
     try {
       await StellarWalletsKit.disconnect();
     } finally {
       setAddress(null);
       localStorage.removeItem(REMEMBER_KEY);
     }
-  }, []);
+  }, [demo]);
 
   const sign = useCallback<SignTransaction>(
-    (xdr, opts) =>
-      StellarWalletsKit.signTransaction(xdr, {
+    (xdr, opts) => {
+      const signer = opts?.address ?? address ?? undefined;
+      if (demo) return demoSign(xdr, { address: signer });
+      return StellarWalletsKit.signTransaction(xdr, {
         networkPassphrase: opts?.networkPassphrase ?? config.passphrase,
-        address: opts?.address ?? address ?? undefined,
-      }),
-    [address],
+        address: signer,
+      });
+    },
+    [address, demo],
   );
 
-  const value = useMemo(() => ({ address, connecting, connect, disconnect, sign }), [address, connecting, connect, disconnect, sign]);
+  const value = useMemo(
+    () => ({ address, connecting, connect, disconnect, sign, demo, demoStep, startDemo, switchDemo }),
+    [address, connecting, connect, disconnect, sign, demo, demoStep, startDemo, switchDemo],
+  );
   return <WalletContext.Provider value={value}>{children}</WalletContext.Provider>;
 }
 

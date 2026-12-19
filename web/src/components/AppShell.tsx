@@ -3,6 +3,7 @@ import { Menu, X } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { config, isTestnet } from "../config";
+import { DemoBar } from "./DemoBar";
 import { Logo } from "./Logo";
 import { WalletButton } from "./WalletButton";
 
@@ -71,6 +72,7 @@ export function AppShell() {
           </nav>
         )}
       </header>
+      <DemoBar />
       <main key={location.pathname} className="mx-auto w-full max-w-6xl flex-1 animate-fade-up px-4 py-8 sm:px-6 sm:py-12">
         <Outlet />
       </main>

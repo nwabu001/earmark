@@ -92,7 +92,7 @@ React 19 + Vite + Tailwind v4, Stellar Wallets Kit (Freighter, xBull, Albedo, LO
 * [Stellar CLI](https://developers.stellar.org/docs/tools/cli) 30.x (`stellar --version`)
 * Node.js 22.12 or newer
 * `jq`
-* A browser wallet such as [Freighter](https://www.freighter.app/) switched to **Testnet**
+* Optional: a browser wallet such as [Freighter](https://www.freighter.app/) switched to **Testnet** (the built-in demo wallets work without one)
 
 ### 1. Test and build the contracts
 
@@ -157,9 +157,12 @@ Example transactions:
 
 Live app: https://earmark-67x.pages.dev
 
+**Try it in a minute, without a wallet:** press *Try the demo* on the home page. It makes two throwaway testnet wallets in your browser, Tunde (sending) and Ada (receiving), gives Tunde 500 test dollars, and lets you switch between them to see both sides. Every action is a real transaction on the contracts above.
+
 ## Honest status
 
-* **Real**: all three contracts, their 41 tests, the testnet deploy script, and the full web app, which reads and writes the deployed contracts through a real wallet. Nothing in the app is mocked.
+* **Real**: all three contracts, their 41 tests, the testnet deploy script, and the full web app, which reads and writes the deployed contracts through a real wallet or the built-in demo wallets. Nothing in the app is mocked.
+* **Demo wallets**: the two demo keys are made in the browser, kept in its local storage and used on testnet only. They are for trying the app, not for holding real money.
 * **Test money**: plans hold TUSD, a test dollar issued by the deploy script. On mainnet the vault would be deployed with USDC or a local stablecoin; no code change is needed, only the token address.
 * **Demo data**: the six merchants seeded by the deploy script are fictional businesses.
 * **Not built yet**: anchor cash-out for merchants (SEP-24) is linked out rather than built in; merchant KYC is an operator approval step rather than an integrated identity check; there is no mobile app.

@@ -27,7 +27,8 @@ Toolchain: Rust stable + `wasm32v1-none`, Stellar CLI 30.x, Node 22.12+, `jq`.
 * `contracts/faucet/src/lib.rs`: testnet faucet.
 * `web/src/contracts/*.ts`: generated, do not edit by hand.
 * `web/src/lib/chain.ts`: every RPC read and write goes through here.
-* `web/src/lib/wallet.tsx`: Stellar Wallets Kit setup.
+* `web/src/lib/wallet.tsx`: Stellar Wallets Kit setup, and switching to the demo wallets.
+* `web/src/lib/demo.ts`: the two throwaway testnet wallets behind "Try the demo". Testnet only.
 * `web/src/pages/*`: one file per screen. `web/src/components/ui.tsx` holds the design system pieces.
 
 ## Conventions

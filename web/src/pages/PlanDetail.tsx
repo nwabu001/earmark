@@ -147,7 +147,7 @@ function PlanDetailInner() {
         <div className="space-y-5">
           <Card className="grid grid-cols-2 gap-6 p-6 sm:grid-cols-4">
             <Stat label="Balance" value={<Money value={plan.balance} />} />
-            <Stat label="Paid to merchants" value={<Money value={plan.total_spent} />} />
+            <Stat label="Spent" value={<Money value={plan.total_spent} />} />
             <Stat label="Funded" value={<Money value={plan.total_funded} />} />
             <Stat
               label="Limits reset"

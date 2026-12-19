@@ -7,6 +7,7 @@ import { Button, Card, Field, PageHeader } from "../components/ui";
 import { useAccountState } from "../lib/account";
 import { isAccountId, submit, writers } from "../lib/chain";
 import { CATEGORIES, CATEGORY_ORDER, toCategory, type CategoryTag } from "../lib/categories";
+import { DEMO_NAMES } from "../lib/demo";
 import { formatAmount, formatDate, parseAmount, perPeriod, PERIODS, tryParseAmount } from "../lib/format";
 import { saveName } from "../lib/names";
 import { useTx } from "../lib/useTx";
@@ -69,7 +70,7 @@ export function NewPlan() {
 }
 
 function Wizard() {
-  const { address, sign } = useWallet();
+  const { address, sign, demo } = useWallet();
   const { account, refresh } = useAccountState();
   const { run, pending } = useTx();
   const navigate = useNavigate();
@@ -180,6 +181,18 @@ function Wizard() {
               onChange={(e) => setBeneficiary(e.target.value.trim())}
               spellCheck={false}
             />
+            {demo?.role === "sponsor" && beneficiary !== demo.family && (
+              <button
+                type="button"
+                onClick={() => {
+                  setBeneficiary(demo.family);
+                  setName(DEMO_NAMES.family);
+                }}
+                className="mt-2 rounded-full bg-forest-50 px-3 py-1 text-xs font-medium text-forest-700 hover:bg-forest-100"
+              >
+                Use {DEMO_NAMES.family}'s demo wallet
+              </button>
+            )}
           </Field>
           <div className="grid gap-6 sm:grid-cols-2">
             <Field label="Their name" htmlFor="name" hint="Only saved on this device, to label the plan for you.">
